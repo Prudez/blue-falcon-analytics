@@ -28,6 +28,7 @@ import {
 } from "./fetchers/facebook.js";
 import { authEnabled, checkPassword, issueToken, verifyToken } from "./auth.js";
 import { runPortalSync, startPortalCron } from "./services/portal-sync/index.js";
+import { isHighIntentComment } from "./lib/lead-intent.js";
 import {
   contract,
   ErrorResponse,
@@ -704,6 +705,16 @@ contractRoute(contract.syncInstagram, "instagram_sync_failed", async () => {
       ]
     );
     metricsCaptured++;
+
+    for (const c of m.comments?.data ?? []) {
+      if (!isHighIntentComment(c.text)) continue;
+      await query(
+        `INSERT INTO propiq.leads (property_id, name, source, external_comment_id)
+         VALUES ($1, $2, 'instagram', $3)
+         ON CONFLICT (external_comment_id) DO NOTHING`,
+        [link.property_id, c.username ?? "Instagram commenter", c.id]
+      );
+    }
   }
 
   await refreshPropertyRollups("instagram", touchedProperties);
@@ -824,6 +835,16 @@ contractRoute(contract.syncFacebook, "facebook_sync_failed", async () => {
       ]
     );
     metricsCaptured++;
+
+    for (const c of p.comments?.summary?.data ?? []) {
+      if (!isHighIntentComment(c.message)) continue;
+      await query(
+        `INSERT INTO propiq.leads (property_id, name, source, external_comment_id)
+         VALUES ($1, $2, 'facebook', $3)
+         ON CONFLICT (external_comment_id) DO NOTHING`,
+        [link.property_id, c.from?.name ?? "Facebook commenter", c.id]
+      );
+    }
   }
 
   await refreshPropertyRollups("facebook", touchedProperties);

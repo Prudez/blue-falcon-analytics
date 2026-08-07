@@ -75,12 +75,13 @@ export async function fetchPagePosts({ pageId, pageToken, maxPages = 4 }) {
   let path = `${pageId}/posts`;
   let params = {
     fields:
-      "id,message,permalink_url,created_time,shares,likes.summary(true).limit(0),comments.summary(true).limit(0)",
+      "id,message,permalink_url,created_time,shares,likes.summary(true).limit(0),comments.summary(true){from,message,id}",
     limit: "50",
     access_token: pageToken,
   };
   for (let page = 0; page < maxPages; page++) {
     const body = await graphGet(path, params);
+    
     posts.push(...(body.data ?? []));
     const next = body.paging?.next;
     if (!next) break;

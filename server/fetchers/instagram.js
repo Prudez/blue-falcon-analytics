@@ -69,7 +69,8 @@ export async function fetchMedia({ igUserId, accessToken, maxPages = 4 }) {
   const media = [];
   let path = `${isInstagramLoginToken(accessToken) ? "me" : igUserId}/media`;
   let params = {
-    fields: "id,caption,permalink,timestamp,media_type,like_count,comments_count",
+    fields:
+      "id,caption,permalink,timestamp,media_type,like_count,comments_count,comments{username,text,id}",
     limit: "50",
     access_token: accessToken,
   };
