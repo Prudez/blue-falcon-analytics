@@ -528,3 +528,32 @@ body {
 .login-button {
   width: 100%;
 }
+
+/* Content Intelligence — additive to the existing dashboard. */
+.ci-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ci-toolbar h2{margin:0 0 4px;color:var(--navy);font-size:17px}
+.ci-actions,.ci-pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ci-secondary{background:#fff;color:var(--navy);border:1px solid var(--card-border)}
+.ci-status,.ci-error{flex-basis:100%;font-size:13px}
+.ci-error{color:var(--negative)}
+.ci-status{color:var(--positive)}
+.ci-filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.ci-filters label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--text-muted)}
+.ci-filters select,.ci-filters input{font:inherit;font-size:13px;color:var(--text);padding:9px;border:1px solid var(--card-border);border-radius:8px;background:#fff;min-width:110px}
+.ci-search{flex:1;min-width:180px}
+.ci-table-wrap{overflow:auto;max-width:100%}
+.ci-table{min-width:850px}
+.ci-table td:first-child{min-width:220px;max-width:330px;overflow-wrap:anywhere}
+.ci-table td:not(:first-child){white-space:nowrap}
+.ci-pagination{justify-content:flex-end;margin:14px 0;font-size:12px}
+.ci-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.ci-metrics div{background:var(--bg);border-radius:8px;padding:12px;display:grid;gap:6px}
+.ci-metrics small{color:var(--text-muted);font-size:12px}
+.ci-metrics strong{font-size:19px}
+.ci-detail h3,.ci-demographics h3{font-size:14px;color:var(--navy)}
+.ci-demographics{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px;margin:16px 0}
+.ci-demographics section{border:1px solid var(--card-border);border-radius:10px;padding:14px;max-height:440px;overflow:auto}
+.ci-bars{display:grid;gap:10px;margin:12px 0}
+.ci-bar-row{display:grid;grid-template-columns:minmax(75px,1fr) 1fr auto;gap:9px;align-items:center;font-size:12px}
+.ci-bar-track{height:10px;background:var(--bg);border-radius:10px;overflow:hidden}
+.ci-bar-track>div{height:100%;background:var(--chart-teal);border-radius:10px}
