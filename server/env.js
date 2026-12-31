@@ -59,6 +59,8 @@ const schema = z.object({
   // to .env, so the Explorer's 1-2 hour token only has to survive one sync.
   // FB_PAGE_ID picks the Page when the account manages more than one.
   FB_ACCESS_TOKEN: optional(z.string()),
+  FB_PAGE_ACCESS_TOKEN: optional(z.string()),
+  CONTENT_SYNC_ENABLED: optional(z.enum(["true","false"])),
   META_APP_ID: optional(z.string().regex(/^\d+$/, "META_APP_ID is the numeric app id")),
   META_APP_SECRET: optional(z.string()),
   FB_PAGE_ID: optional(z.string().regex(/^\d+$/, "FB_PAGE_ID is the numeric Page id")),

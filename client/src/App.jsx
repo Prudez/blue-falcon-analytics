@@ -5,11 +5,13 @@ import Overview from "./pages/Overview.jsx";
 import Sales from "./pages/Sales.jsx";
 import Listings from "./pages/Listings.jsx";
 import Marketing from "./pages/Marketing.jsx";
+import ContentIntelligence from "./pages/ContentIntelligence.jsx";
 
 const PAGES = [
   { key: "overview", label: "Overview" },
   { key: "sales", label: "Sales" },
   { key: "marketing", label: "Marketing" },
+  { key: "content", label: "Content Intelligence" },
   { key: "listings", label: "Listings" },
 ];
 
@@ -62,7 +64,7 @@ export default function App() {
       <div className="main">
         <header className="header">
           <h1>{current.label}</h1>
-          <div className="controls">
+          {page !== "content" && <div className="controls">
             {/* Both become functional in Phase 5. */}
             <button className="control" disabled title="Date filtering arrives in Phase 5">
               Last 30 days
@@ -70,7 +72,7 @@ export default function App() {
             <button className="control" disabled title="Export arrives in Phase 5">
               Export
             </button>
-          </div>
+          </div>}
         </header>
         <main className="content">
           {page === "overview" ? (
@@ -79,6 +81,8 @@ export default function App() {
             <Sales />
           ) : page === "listings" ? (
             <Listings />
+          ) : page === "content" ? (
+            <ContentIntelligence />
           ) : (
             <Marketing />
           )}

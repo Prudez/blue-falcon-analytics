@@ -74,3 +74,20 @@ export const syncFacebook = () => sendJson(contract.syncFacebook, {}, {});
 export const getManualEntryState = () => getJson(contract.manualEntryState);
 export const recordManualMetrics = (body) => sendJson(contract.recordManualMetrics, {}, body);
 export const recordManualFollowers = (body) => sendJson(contract.recordManualFollowers, {}, body);
+
+// Content Intelligence requests use the existing signed dashboard session.
+async function contentRequest(path, method = "GET", body) {
+  const res = await fetch(`${API_URL}/api/content${path}`, {
+    method, headers: authHeaders(body ? {"Content-Type":"application/json"} : {}),
+    ...(body ? {body:JSON.stringify(body)} : {}),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message ?? "Content analytics service unavailable.");
+  return data;
+}
+const queryString = params => new URLSearchParams(Object.entries(params).filter(([,v]) => v !== "" && v != null)).toString();
+export const getContent = params => contentRequest("?" + queryString(params));
+export const syncContent = (platform,cursor) => contentRequest("/sync","POST",{platform,cursor});
+export const getContentHistory = (platform,id) => contentRequest("/history/"+encodeURIComponent(platform)+"/"+encodeURIComponent(id));
+export const getContentAudience = params => contentRequest("/audience?"+queryString(params));
+export const syncContentAudience = params => contentRequest("/audience","POST",params);

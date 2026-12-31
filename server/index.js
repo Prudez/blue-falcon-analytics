@@ -37,6 +37,7 @@ import {
   PriceBand,
 } from "../shared/contract.js";
 import { pool } from "./db.js";
+import { mountContentIntelligence } from "./services/content-intelligence/index.js";
 import connectorsPkg from "../services/connectors/index.js";
 
 const { buildManager, mountRoutes } = connectorsPkg;
@@ -137,6 +138,8 @@ app.use("/api", (req, res, next) => {
 // password is set, same as every other sync route.
 const connectorManager = buildManager({ pool });
 mountRoutes(app, connectorManager);
+// Behind the existing /api authentication gate.
+mountContentIntelligence(app, pool, env);
 
 // Maps a properties row to the contract's Property shape.
 function toProperty(r) {
